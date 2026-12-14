@@ -2,10 +2,11 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './lib/auth.jsx'
 import { supabase } from './lib/supabase.js'
 import Layout from './components/Layout.jsx'
-import { GuestOnly, RequireAuth } from './components/Guards.jsx'
+import { GuestOnly, RequireAuth, RequireManager } from './components/Guards.jsx'
 import Login from './pages/Login.jsx'
 import Signup from './pages/Signup.jsx'
 import MyUseCases from './pages/MyUseCases.jsx'
+import Review from './pages/Review.jsx'
 
 export default function App() {
   if (!supabase) {
@@ -22,6 +23,9 @@ export default function App() {
             </Route>
             <Route element={<RequireAuth />}>
               <Route path="/" element={<MyUseCases />} />
+              <Route element={<RequireManager />}>
+                <Route path="/review" element={<Review />} />
+              </Route>
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
