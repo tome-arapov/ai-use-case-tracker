@@ -45,8 +45,9 @@ export default function Dashboard() {
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">Dashboard</h1>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-3">
         <Stat title="Total hours saved per week (In use only)" value={stats.totalHours} />
+        <Stat title="Average hours saved per use case (In use only)" value={stats.averageHours} />
         <Stat title="Use cases (all statuses)" value={items.length} />
       </div>
       <div className="grid gap-3 sm:grid-cols-3">
