@@ -16,8 +16,11 @@ export function dashboardStats(useCases) {
 
   const descending = (a, b) => b[1] - a[1] || a[0].localeCompare(b[0])
 
+  const inUseHours = inUse.reduce((sum, u) => sum + Number(u.hours_saved_per_week), 0)
+
   return {
-    totalHours: round(inUse.reduce((sum, u) => sum + Number(u.hours_saved_per_week), 0)),
+    totalHours: round(inUseHours),
+    averageHours: inUse.length ? round(inUseHours / inUse.length) : 0,
     perStatus: STATUSES.map((s) => [s, useCases.filter((u) => u.status === s).length]),
     hoursByDepartment: Object.entries(byDepartment).map(([name, hours]) => [name, round(hours)]).sort(descending),
     topTools: Object.entries(tools).sort(descending),
