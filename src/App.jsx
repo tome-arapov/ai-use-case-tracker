@@ -1,12 +1,32 @@
-import Footer from './components/Footer.jsx'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { AuthProvider } from './lib/auth.jsx'
+import { supabase } from './lib/supabase.js'
+import Layout from './components/Layout.jsx'
+import { GuestOnly, RequireAuth } from './components/Guards.jsx'
+import Login from './pages/Login.jsx'
+import Signup from './pages/Signup.jsx'
+import MyUseCases from './pages/MyUseCases.jsx'
 
 export default function App() {
+  if (!supabase) {
+    return <p className="p-4">Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, then rebuild.</p>
+  }
   return (
-    <div className="flex min-h-screen flex-col">
-      <main className="mx-auto w-full max-w-4xl flex-1 p-4">
-        <h1 className="text-2xl font-bold">AI Use-Case Tracker</h1>
-      </main>
-      <Footer />
-    </div>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route element={<GuestOnly />}>
+              <Route path="/login" element={<Login />} />
+              <Route path="/signup" element={<Signup />} />
+            </Route>
+            <Route element={<RequireAuth />}>
+              <Route path="/" element={<MyUseCases />} />
+            </Route>
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   )
 }
