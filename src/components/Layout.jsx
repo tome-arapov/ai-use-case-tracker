@@ -17,6 +17,7 @@ export default function Layout() {
               <nav className="flex gap-4">
                 <NavLink to="/" end className={link}>My use cases</NavLink>
                 {profile?.role === 'manager' && <NavLink to="/review" className={link}>Review</NavLink>}
+                {profile?.role === 'manager' && <NavLink to="/dashboard" className={link}>Dashboard</NavLink>}
               </nav>
               <span className="ml-auto text-sm text-slate-500">
                 {profile?.full_name || user.email}{profile?.role === 'manager' && ' (manager)'}
