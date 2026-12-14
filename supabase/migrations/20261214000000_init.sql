@@ -36,6 +36,7 @@ create function public.is_manager() returns boolean
 language sql stable security definer set search_path = '' as $$
   select exists (select 1 from public.profiles where id = auth.uid() and role = 'manager');
 $$;
+grant execute on function public.is_manager() to authenticated;
 
 -- Every sign-up gets a profile. The role is never read from user input.
 create function public.handle_new_user() returns trigger
