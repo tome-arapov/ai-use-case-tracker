@@ -7,6 +7,7 @@ import Login from './pages/Login.jsx'
 import Signup from './pages/Signup.jsx'
 import MyUseCases from './pages/MyUseCases.jsx'
 import Review from './pages/Review.jsx'
+import Dashboard from './pages/Dashboard.jsx'
 
 export default function App() {
   if (!supabase) {
@@ -25,6 +26,7 @@ export default function App() {
               <Route path="/" element={<MyUseCases />} />
               <Route element={<RequireManager />}>
                 <Route path="/review" element={<Review />} />
+                <Route path="/dashboard" element={<Dashboard />} />
               </Route>
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
