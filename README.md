@@ -10,7 +10,8 @@ Employees log how they use AI at work. A manager reviews the entries and sees ho
 ## Set up Supabase (once)
 1. Create a project.
 2. Authentication → Sign In / Providers → Email: turn off **Confirm email**.
-3. SQL editor: run `supabase/migrations/20261214000000_init.sql`, then `supabase/seed.sql`.
+3. Connect the GitHub integration (Deploy to production, branch `main`), which applies `supabase/migrations/` on merge.
+   Without it, run the migration in the SQL editor. Then run `supabase/seed.sql` there (never deployed automatically).
 4. Authentication → Users → Add user: the demo manager from `src/lib/constants.js`, with auto-confirm on.
 5. Table editor → `profiles`: set that row's `role` to `manager` and `full_name` to `Demo Manager`.
 6. Authentication → URL Configuration: set Site URL to the Netlify URL.
